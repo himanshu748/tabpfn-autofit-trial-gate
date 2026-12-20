@@ -1,0 +1,15 @@
+$ python run.py 
+balance_probs 0.06163 candidate
+numeric_interactions_balanced 0.05874 lift
+frequency_balanced 0.05761 lift
+drop_ids_balanced 0.0522 lift, runtime
+INVALID native_more_estimators_balanced
+RETEST ['balance_probs']
+
+$ python run.py --metric roc_auc
+balance_probs 0.0 lift
+numeric_interactions_balanced 0.00036 lift
+frequency_balanced -0.0009 lift
+drop_ids_balanced -0.00076 lift, runtime
+INVALID native_more_estimators_balanced
+BLOCK []
