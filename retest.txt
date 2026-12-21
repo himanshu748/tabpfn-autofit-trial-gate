@@ -1,0 +1,8 @@
+CPU TabPFN v1 | 600 context | 1000 test | seed 441
+balance_probs 0.06163 candidate
+numeric_interactions_balanced 0.05874 lift
+frequency_balanced 0.05761 lift
+drop_ids_balanced 0.0522 lift, runtime
+INVALID native_more_estimators_balanced
+Balanced accuracy lift 0.0742 paired 95% interval [0.04469604 0.10578197]
+HOLD at minimum lift 0.06

@@ -1,5 +1,9 @@
 # Trial gate
 
+## Does balancing clear the gate on other customers?
+
+**HOLD.** Adjusting the cutoff from 0.5 to training prevalence increased balanced accuracy by 7.42 percentage points. The paired bootstrap interval spans 4.47 to 10.58 points. Its lower bound falls below the required six points. We resampled the same test customers for both decisions 1,000 times with the fitted model fixed. [Inspect the CPU run](retest.txt) · [Reproduce](#local-retest)
+
 **Should the winning experiment reach retest?** Only probability balancing clears a 0.06 balanced-accuracy lift in eight seconds without losing over 0.001 AUC. Switch the objective to ROC AUC and the build fails.
 
 **[▶ Watch and try the interactive replay](https://himanshu748.github.io/tabpfn-workshop/gate/)** · [Download MP4](https://raw.githubusercontent.com/himanshu748/tabpfn-workshop/main/gate/walkthrough.mp4) · [Actual terminal output](transcript.txt) · [Code](run.py)
@@ -54,3 +58,20 @@ python run.py --input "$SRC/results/experiments.jsonl"
 Run `python check.py` from the repository root with Python 3.12. This checks the decision logic with bundled inputs without making model calls.
 
 The [interactive demo](https://himanshu748.github.io/tabpfn-workshop/gate/) is hosted in the shared gallery. This repository contains the standalone project extracted from [the original folder](https://github.com/himanshu748/tabpfn-workshop/tree/main/gate).
+
+## Local retest
+
+The original hosted run used 1,800 training rows and 600 validation rows. This local TabPFN v1 experiment excludes both sets using the original stratified seed-0 split. It draws 600 context rows and 1,000 test rows from the remainder. These public records have also been used in related experiments. This is a transfer check on one split, not a repeat of the hosted v4 session. Customer IDs are excluded. All preprocessing is fitted on context rows.
+
+In an isolated Python 3.12 environment run
+
+```bash
+python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+python -m pip install numpy==2.3.5 scikit-learn==1.6.1 pandas requests 
+python -m pip install --no-deps tabpfn==0.1.11
+python checkpoint.py
+python scripts/fetch_demo_data.py
+OMP_NUM_THREADS=3 python retest.py data/telco_churn.csv
+```
+
+The checkpoint helper checks the official v1 weights by SHA-256. The code license does not change the model or dataset terms.
